@@ -1,6 +1,6 @@
-# liamkirsh.dev
+# liamkirsh.io
 
-Source code for [liamkirsh.dev](https://liamkirsh.dev) — my personal website and blog.
+Source code for [liamkirsh.io](https://liamkirsh.io) — my personal website and blog.
 
 Built with [Astro](https://astro.build/) and [Tailwind CSS](https://tailwindcss.com/), deployed to [Cloudflare Pages](https://pages.cloudflare.com/).
 

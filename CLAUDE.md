@@ -1,4 +1,4 @@
-# liamkirsh.dev
+# liamkirsh.io
 
 Personal website for Liam Kirsh. Built with Astro + Tailwind CSS. Deployed to Cloudflare Pages.
 
@@ -42,8 +42,8 @@ Set `draft: true` to write without publishing. Drafts are excluded from the blog
 ## Deployment
 
 - **Host:** Cloudflare Pages
-- **Repo:** github.com/liamkirsh/liamkirsh.dev
-- **Domain:** liamkirsh.dev (update `astro.config.mjs` `site` field once purchased)
+- **Repo:** github.com/liamkirsh/liamkirsh.io
+- **Domain:** liamkirsh.io (update `astro.config.mjs` `site` field once purchased)
 - Deploys automatically on push to `main`
 - Build command: `npm run build`, output: `dist/`
 - Set `NODE_VERSION=22` env var in Cloudflare Pages settings
