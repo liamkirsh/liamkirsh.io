@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import PostCard from '../components/PostCard.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const recentPosts = (await getCollection('blog', ({ data }) => !data.draft))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body class="bg-white text-gray-900">
+		<Header />
+		<main class="max-w-2xl mx-auto px-4 py-16">
+			<section class="mb-16">
+				<h1 class="text-4xl font-bold text-gray-900 mb-4">Liam Kirsh</h1>
+				<p class="text-xl text-gray-600 mb-6">
+					Software engineer, writer, and builder.
+				</p>
+				<p class="text-gray-600 leading-relaxed mb-8">
+					I work on interesting problems, write about technology and ideas, and share what I learn along the way.
+					This site is my space to experiment with the web, connect with people, and publish things worth reading.
+				</p>
+				<div class="flex gap-4">
+					<a href="/blog" class="inline-flex items-center text-sm font-medium text-accent hover:text-accent-dark transition-colors no-underline">
+						Read the blog &rarr;
+					</a>
+					<a href="/about" class="inline-flex items-center text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors no-underline">
+						About me
+					</a>
+				</div>
+			</section>
+
+			{recentPosts.length > 0 && (
+				<section>
+					<h2 class="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-6">Recent writing</h2>
+					<div class="space-y-8">
+						{recentPosts.map((post) => (
+							<PostCard post={post} />
+						))}
+					</div>
+					<div class="mt-8">
+						<a href="/blog" class="text-sm text-accent hover:text-accent-dark no-underline transition-colors">
+							All posts &rarr;
+						</a>
+					</div>
+				</section>
+			)}
+		</main>
+		<Footer />
+	</body>
+</html>

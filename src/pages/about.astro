@@ -1,0 +1,51 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title="About" description={`About ${SITE_TITLE}`} />
+	</head>
+	<body class="bg-white text-gray-900">
+		<Header />
+		<main class="max-w-2xl mx-auto px-4 py-12">
+			<h1 class="text-3xl font-bold text-gray-900 mb-8">About</h1>
+			<div class="prose prose-gray max-w-none prose-a:text-accent prose-headings:font-semibold">
+				<p>
+					Hi, I'm Liam. I'm a software engineer based in [location].
+					I work on [what you work on] and care deeply about [your interests/values].
+				</p>
+
+				<p>
+					This site is a place to share my writing, connect with interesting people,
+					and experiment with web development. If something here resonates with you,
+					I'd love to hear from you.
+				</p>
+
+				<h2>Background</h2>
+				<p>
+					[Add your professional background here — where you've worked, what you've built,
+					what you're currently focused on.]
+				</p>
+
+				<h2>Interests</h2>
+				<p>
+					[Add your personal and professional interests here — topics you think about,
+					technologies you're excited about, hobbies, etc.]
+				</p>
+
+				<h2>Get in touch</h2>
+				<p>
+					The best way to reach me is via email at <a href="mailto:liam@liamkirsh.dev">liam@liamkirsh.dev</a>,
+					or find me on <a href="https://github.com/liamkirsh" target="_blank" rel="noopener">GitHub</a>
+					and <a href="https://linkedin.com/in/liamkirsh" target="_blank" rel="noopener">LinkedIn</a>.
+				</p>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>

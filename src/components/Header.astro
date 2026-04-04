@@ -1,0 +1,16 @@
+---
+import { SITE_TITLE } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+---
+
+<header class="border-b border-gray-100 bg-white sticky top-0 z-10">
+	<nav class="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between">
+		<a href="/" class="font-semibold text-gray-900 hover:text-accent no-underline">
+			{SITE_TITLE}
+		</a>
+		<div class="flex items-center gap-6">
+			<HeaderLink href="/blog">Blog</HeaderLink>
+			<HeaderLink href="/about">About</HeaderLink>
+		</div>
+	</nav>
+</header>

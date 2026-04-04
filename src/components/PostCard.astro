@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+import TagList from './TagList.astro';
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+}
+const { post } = Astro.props;
+---
+
+<article class="group">
+	<a href={`/blog/${post.id}/`} class="block no-underline">
+		<h2 class="text-lg font-semibold text-gray-900 group-hover:text-accent transition-colors mb-1">
+			{post.data.title}
+		</h2>
+		<p class="text-sm text-gray-500 mb-2">
+			<FormattedDate date={post.data.pubDate} />
+		</p>
+		<p class="text-gray-600 text-sm leading-relaxed mb-3">{post.data.description}</p>
+	</a>
+	<TagList tags={post.data.tags} />
+</article>
