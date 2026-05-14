@@ -1,8 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_TITLE } from '../consts';
+import portrait from '../assets/liam.jpg';
 ---
 
 <!doctype html>
@@ -15,6 +17,16 @@ import { SITE_TITLE } from '../consts';
 		<main class="max-w-2xl mx-auto px-4 py-12">
 			<h1 class="text-3xl font-bold text-gray-900 mb-8">About</h1>
 			<div class="prose prose-gray max-w-none prose-a:text-accent prose-headings:font-semibold">
+				<div class="not-prose float-right w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden ml-6 mb-4 mt-1">
+					<Image
+						src={portrait}
+						alt="Liam Kirsh"
+						width={320}
+						height={320}
+						loading="eager"
+						class="w-full h-full scale-[1.25] translate-x-[5%] translate-y-[8%] object-cover"
+					/>
+				</div>
 				<p>
 					Hi, I'm Liam — an application security engineer based in the SF Bay Area.
 					I currently work at <a href="https://helix.com" target="_blank" rel="noopener">Helix</a>,
@@ -45,9 +57,7 @@ import { SITE_TITLE } from '../consts';
 
 				<h2>Get in touch</h2>
 				<p>
-					The best way to reach me is via email at <a href="mailto:liam@liamkirsh.io">liam@liamkirsh.io</a>,
-					or find me on <a href="https://github.com/liamkirsh" target="_blank" rel="noopener">GitHub</a>
-					and <a href="https://www.linkedin.com/in/liamkirsh" target="_blank" rel="noopener">LinkedIn</a>.
+					Find me on <a href="https://www.linkedin.com/in/liamkirsh" target="_blank" rel="noopener">LinkedIn</a>.
 				</p>
 			</div>
 		</main>
