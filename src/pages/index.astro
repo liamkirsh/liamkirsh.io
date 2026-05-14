@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import PostCard from '../components/PostCard.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 const recentPosts = (await getCollection('blog', ({ data }) => !data.draft))
@@ -22,32 +21,40 @@ const recentPosts = (await getCollection('blog', ({ data }) => !data.draft))
 			<section class="mb-16">
 				<h1 class="text-4xl font-bold text-gray-900 mb-4">Liam Kirsh</h1>
 				<p class="text-xl text-gray-600 mb-6">
-					Software engineer, writer, and builder.
+					Application security engineer with a software development background.
 				</p>
 				<p class="text-gray-600 leading-relaxed mb-8">
-					I work on interesting problems, write about technology and ideas, and share what I learn along the way.
-					This site is my space to experiment with the web, connect with people, and publish things worth reading.
+					I came to security from the engineering side — early software internships taught me how code is written,
+					which shapes how I think about how it breaks. I'm interested in how AI tools are changing what's possible
+					for security engineers, and I write about what I'm learning along the way.
 				</p>
-				<div class="flex gap-4">
-					<a href="/blog" class="inline-flex items-center text-sm font-medium text-accent hover:text-accent-dark transition-colors no-underline">
+				<div class="flex items-center gap-6">
+					<a href="/blog" class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-accent hover:bg-accent-dark rounded-md transition-colors no-underline">
 						Read the blog &rarr;
 					</a>
-					<a href="/about" class="inline-flex items-center text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors no-underline">
+					<a href="/about" class="inline-flex items-center text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors no-underline">
 						About me
 					</a>
 				</div>
 			</section>
 
 			{recentPosts.length > 0 && (
-				<section>
-					<h2 class="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-6">Recent writing</h2>
-					<div class="space-y-8">
+				<section class="border-t border-gray-100 pt-8">
+					<h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">Recent writing</h2>
+					<ul class="space-y-2">
 						{recentPosts.map((post) => (
-							<PostCard post={post} />
+							<li class="flex items-baseline justify-between gap-4">
+								<a href={`/blog/${post.id}/`} class="text-sm text-gray-600 hover:text-accent transition-colors no-underline truncate">
+									{post.data.title}
+								</a>
+								<span class="text-xs text-gray-400 shrink-0">
+									{post.data.pubDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
+								</span>
+							</li>
 						))}
-					</div>
-					<div class="mt-8">
-						<a href="/blog" class="text-sm text-accent hover:text-accent-dark no-underline transition-colors">
+					</ul>
+					<div class="mt-4">
+						<a href="/blog" class="text-xs text-gray-400 hover:text-accent no-underline transition-colors">
 							All posts &rarr;
 						</a>
 					</div>
