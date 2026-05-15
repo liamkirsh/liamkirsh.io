@@ -6,25 +6,14 @@ Ideas, todos, and things I want to write about. Some of this may eventually beco
 
 ## Launch checklist
 
-- [ ] **Choose and purchase a domain**
-  - `liamkirsh.io` — ~$35-40/yr (currently configured in `astro.config.mjs`)
-  - `liamkirsh.com` — ~$10-12/yr, most recognizable
-  - `liamkirsh.dev` — ~$10-12/yr, signals technical background
-  - Purchase through Cloudflare Registrar (at-cost pricing, integrates directly with Pages)
-
-- [ ] **Connect to Cloudflare Pages**
-  - Workers & Pages > Create > Pages > Connect to Git
-  - Repo: `liamkirsh/liamkirsh.io`
-  - Build command: `npm run build`
-  - Output directory: `dist`
-  - Environment variable: `NODE_VERSION=22`
-
+- [x] **Choose and purchase a domain** — `liamkirsh.com` purchased
+- [x] **Connect to Cloudflare Pages**
 - [ ] **Add custom domain in Cloudflare Pages**
-  - Pages project > Custom domains > add purchased domain
+  - Pages project > Custom domains > add `liamkirsh.com`
   - Cloudflare auto-configures DNS if domain is also on Cloudflare
 
 - [ ] **Set up email forwarding**
-  - Cloudflare Email Routing (free) can forward `liam@liamkirsh.io` to your personal inbox
+  - Cloudflare Email Routing (free) can forward `liam@liamkirsh.com` to your personal inbox
   - Update the email in `src/pages/about.astro` once set up
 
 - [ ] **Fill in About page content**
