@@ -25,3 +25,9 @@ pnpm-debug.log*
 
 # claude workspace config (personal, not part of the public repo)
 .claude/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
